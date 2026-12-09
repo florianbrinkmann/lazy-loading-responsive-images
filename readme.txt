@@ -104,6 +104,12 @@ There is a textarea in the plugin settings where you can insert custom settings 
 
 == Changelog ==
 
+= 8.2.2 – 09.12.2026 =
+
+**Security**
+
+- Prevent authenticated XSS.
+
 = 8.2.1 – 15.11.2026 =
 
 **Fixed**

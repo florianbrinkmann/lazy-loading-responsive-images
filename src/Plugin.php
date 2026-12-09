@@ -655,7 +655,27 @@ class Plugin {
 		wp_enqueue_script( 'lazysizes', plugins_url( '/lazy-loading-responsive-images/js/lazysizes.min.js' ), array(), filemtime( plugin_dir_path( __FILE__ ) . '../js/lazysizes.min.js' ), true );
 
 		if ( '1' === $this->settings->get_load_unveilhooks_plugin() || '1' === $this->settings->get_enable_for_audios() || '1' === $this->settings->get_enable_for_videos() || '1' === $this->settings->get_enable_for_background_images() ) {
-			wp_enqueue_script( 'lazysizes-unveilhooks', plugins_url( '/lazy-loading-responsive-images/js/ls.unveilhooks.min.js' ), array( 'lazysizes' ), filemtime( plugin_dir_path( __FILE__ ) . '../js/ls.unveilhooks.min.js' ), true );
+			wp_enqueue_script( 'lazysizes-unveilhooks', plugins_url( '/lazy-loading-responsive-images/js/ls.unveilhooks.js' ), array( 'lazysizes' ), filemtime( plugin_dir_path( __FILE__ ) . '../js/ls.unveilhooks.js' ), true );
+
+			// Make sure no external scripts can be loaded via `data-script` attribute.
+			$site_domain = parse_url( get_home_url(), PHP_URL_HOST );
+			$port = parse_url( get_home_url(), PHP_URL_PORT );
+			if ( $port !== null ) {
+				$site_domain .= ":{$port}";
+			}
+
+			$safe_domains = (array) apply_filters( 'lazy_loader_safe_domains', array( $site_domain ) );
+			foreach( $safe_domains as &$safe_domain ) {
+				$safe_domain = "'$safe_domain'";
+			}
+			$safe_domains_string = implode( ',', $safe_domains );
+
+			wp_add_inline_script(
+				'lazysizes',
+				"window.lazySizesConfig = window.lazySizesConfig || {};
+				window.lazySizesConfig.safeDomains = [{$safe_domains_string}];",
+				'before'
+			);
 		}
 
 		if ( '1' === $this->settings->get_load_native_loading_plugin() ) {
