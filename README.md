@@ -4,7 +4,7 @@
 **Tags:** lazysizes, lazy loading, performance, images  
 **Requires at least:** 4.9.8  
 **Tested up to:** 6.5  
-**Stable tag:** 8.2.2  
+**Stable tag:** 8.2.3  
 **Requires PHP:** 7.0  
 
 
@@ -109,6 +109,10 @@ The CSS from the example are the default styles that are used by the plugin (wit
 There is a textarea in the plugin settings where you can insert custom settings for the lazysizes config.
 
 ## Changelog 
+
+### 8.2.3 – 10.12.2026
+
+Version bump.
 
 ### 8.2.2 – 09.12.2026
 
